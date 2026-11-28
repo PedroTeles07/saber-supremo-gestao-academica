@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from datetime import date
-
+from curso import Curso
 class Pessoa(ABC):
     def __init__(self, nome = "", rg = "", cpf = "", nascimento = None, sexo = ""):
         self.__nome = nome
@@ -38,7 +38,7 @@ class Pessoa(ABC):
     @cpf.setter
     def cpf(self, valor):
         if valor.strip() == "" or len(valor) != 11 or not valor.isdigit():
-            raise ValueError("Campo obrigatorio não preenchido!")
+            raise ValueError("Campo obrigatorio vazio ou incorreto!")
         else:
             self.__cpf = valor
 
@@ -103,11 +103,23 @@ class Pessoa(ABC):
             mes = input("Mês nascimento: ").strip()
             dia = input("Dia nascimento: ").strip()
 
+            if ano == "" or mes == "" or dia == "":
+                print("Campo obrigatório vazio!")
+                continue
+
             try:
-                self.nascimento = date(int(ano), int(mes), int(dia))
+                nascimento = date(int(ano), int(mes), int(dia))
+            
+            except ValueError:
+                print("Data inválida! Digite apenas números e uma data que exista.")
+                continue
+
+            try:
+                self.nascimento = nascimento
                 break
             except ValueError as erro:
                 print(erro)
+                continue
 
         while True:
             try:
@@ -200,15 +212,39 @@ class Aluno(Pessoa):
             print("Digite S ou N!")
 
         if self.interesse:
+            if len(lista_cursos) == 0:
+                print("Não há cursos cadastrados!")
+                self.interesse = False
+            else:
+                print("\nCursos disponíveis:")
+                for i, curso in enumerate(lista_cursos, start=1):
+                    print(f"{i} - {curso.titulo} (R$ {curso.valor:.2f})")
             while True:
                 try:
-                    self.curso = input("\nCurso: ").strip()
+                    opcaoCurso = input("\nNúmero do curso: ").strip()
+
+                    if opcaoCurso == "":
+                        print("Campo obrigatório vazio!")
+                        continue
+
+                    if not opcaoCurso.isdigit():
+                        print("Digite apenas o número do curso!")
+                        continue
+
+                    curso = int(opcaoCurso)
+
+                    if curso < 1 or curso > len(lista_cursos):
+                        print("Curso inválido!")
+                        continue
+
+                    self.curso = lista_cursos[curso - 1].titulo
                     break
+
                 except ValueError as erro:
                     print(erro)
 
         while True:
-            texto = input("\nDesconto [0 se não tiver]: ").strip()
+            texto = input("\nDesconto [0 se não tiver]: ").strip().replace(",", ".")
             try:
                 self.desconto = float(texto)
                 break
@@ -229,6 +265,13 @@ class Aluno(Pessoa):
         
 if __name__ == "__main__":
     lista_alunos = []
+    lista_cursos = [
+        Curso("Análise e Desenvolvimento de Sistemas", "Curso superior de tecnologia", 650.00, "Sala 101"),
+        Curso("Engenharia de Software", "Bacharelado em software", 800.00, "Sala 102"),
+        Curso("Redes de Computadores", "Infraestrutura e redes", 600.00, "Sala 201"),
+        Curso("Segurança da Informação", "Proteção de sistemas e dados", 700.00, "Sala 202"),
+    ]
+
     while True:
         print("\n1-Cadastrar aluno\n2-Sair")
         opcao = input("Opção: ").strip()
