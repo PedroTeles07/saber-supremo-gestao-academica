@@ -1,7 +1,7 @@
 from datetime import date
 
 class Matricula:
-    def __init__(self):
+    def __init__(self) -> None:
         self.__id = None
         self.__mesMatricula = None
         self.__anoMatricula = None
