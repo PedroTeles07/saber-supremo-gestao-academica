@@ -6,5 +6,5 @@ Sistema de gestão acadêmica desenvolvido em Python utilizando Programação Or
 - Andre Luiz Alves Santos (@Kironan01)
 - Carlos Heitor Melo Alburquerque (@HeitorSpectre)
 - Lucas Matheus dos Santos Reis (@lmatheus372)
-- Pedro Teles Oliveira Neto (@PedroTeles07)
+- Pedro Teles Oliveira Neto ( @PedroTeles07 )
 - Victor Souza Gois (@victorgois-dev)
