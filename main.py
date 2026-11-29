@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 from datetime import date
-from math import isfinite
-import math
+from math import ceil, isfinite
 
 class Pessoa(ABC):
     def __init__(self, nome = "", rg = "", cpf = "", nascimento = None, sexo = "") -> None:
@@ -802,7 +801,7 @@ class Curso:
     def calcularNumMinAluno(self) -> int:
         if self.professor is None:
             raise ValueError("O curso não possui professor cadastrado!")
-        return math.ceil(self.professor.calcularSalarioBase() / self.valor)
+        return ceil(self.professor.calcularSalarioBase() / self.valor)
 
     def exibirCurso(self) -> None:
         print("\n--- DADOS DO CURSO ---")
@@ -1216,4 +1215,5 @@ class Menu:
                 print("\nEncerrando o sistema...")
                 break
 
-Menu().executar()
+if __name__ == "__main__":
+    Menu().executar()
