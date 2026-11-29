@@ -1,10 +1,19 @@
 from abc import ABC
 class Curso:
-    def __init__(self):
+    def __init__(self, titulo=None, descricao=None, valor=None, sala=None):
         self.__titulo = None
         self.__descricao = None
         self.__valor = 0.0
         self.__sala = None
+
+        if titulo is not None:
+            self.titulo = titulo
+        if descricao is not None:
+            self.descricao = descricao
+        if valor is not None:
+            self.valor = valor
+        if sala is not None:
+            self.sala = sala
 
     @property
     def titulo(self):

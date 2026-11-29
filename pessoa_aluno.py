@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from datetime import date
-from curso import Curso
+
 class Pessoa(ABC):
     def __init__(self, nome = "", rg = "", cpf = "", nascimento = None, sexo = ""):
         self.__nome = nome
@@ -10,63 +10,66 @@ class Pessoa(ABC):
         self.__sexo = sexo 
 
     @property
-    def nome(self):
+    def nome(self) -> str:
         return self.__nome
 
     @nome.setter
-    def nome(self,valor):
+    def nome(self,valor: str) -> None:
         if valor.strip() == "":
             raise ValueError("Campo obrigatorio vazio!")
         else:
             self.__nome = valor
 
     @property
-    def rg(self):
+    def rg(self) -> str:
         return self.__rg
 
     @rg.setter
-    def rg(self, valor):
+    def rg(self, valor: str) -> None:
         if valor.strip() == "" or len(valor) != 8 or not valor.isdigit():
             raise ValueError("Campo obrigatorio vazio ou incorreto!")
         else:
             self.__rg = valor
 
     @property
-    def cpf(self):
+    def cpf(self) -> str:
         return self.__cpf
 
     @cpf.setter
-    def cpf(self, valor):
+    def cpf(self, valor: str) -> None:
         if valor.strip() == "" or len(valor) != 11 or not valor.isdigit():
             raise ValueError("Campo obrigatorio vazio ou incorreto!")
         else:
             self.__cpf = valor
 
     @property
-    def nascimento(self):
+    def nascimento(self) -> date:
         return self.__nascimento
 
     @nascimento.setter
-    def nascimento(self, valor):
+    def nascimento(self, valor: date) -> None:
         self.validar_nascimento(valor)
         self.__nascimento = valor
 
     @property
-    def sexo(self):
+    def sexo(self) -> str:
         return self.__sexo
 
     @sexo.setter
-    def sexo(self, valor):
+    def sexo(self, valor: str) -> None:
         if valor.strip() == "" or (valor != "M" and valor != "F"):
             raise ValueError("Campo obrigatorio vazio ou incorreto!")
         else:
             self.__sexo = valor
 
-    def validar_nascimento(self,nascimento, idade_minima=18):
+    def validar_nascimento(self,nascimento: date, idade_minima=18) -> None:
         hoje = date.today()
 
         if nascimento > hoje:
             raise ValueError("A data não pode estar no futuro!")
+
+        if nascimento.year < 1900:
+            raise ValueError("Ano de nascimento inválido!")
 
         idade = hoje.year - nascimento.year
         if (hoje.month, hoje.day) < (nascimento.month, nascimento.day):
@@ -76,7 +79,7 @@ class Pessoa(ABC):
             raise ValueError(f"Usuario deve ter pelo menos {idade_minima} anos!")
         
     @abstractmethod
-    def cadastrar(self):
+    def cadastrar(self) -> None:
         while True:
             try:
                 self.nome = input("\nNome: ").strip()
@@ -130,7 +133,7 @@ class Pessoa(ABC):
         
 
     @abstractmethod
-    def exibir(self):
+    def exibir(self) -> None:
         print(f"\nNome: {self.nome}")
         print(f"RG: {self.rg}")
         print(f"CPF: {self.cpf}")
@@ -139,57 +142,45 @@ class Pessoa(ABC):
     
     
 class Aluno(Pessoa):
-    def __init__(self, nome = "", rg = "", cpf = "", nascimento = None, sexo = "", codigo = None, interesse = False, curso = "", desconto = 0.0):
+    def __init__(self, nome = "", rg = "", cpf = "", nascimento = None, sexo = "", codigo = None, interesse = False, desconto = 0.0):
         super().__init__(nome, rg, cpf, nascimento, sexo)
         self.__codigo = codigo
         self.__interesse = interesse
-        self.__curso = curso
         self.__desconto = desconto
 
     @property
-    def codigo(self):
+    def codigo(self) -> int:
         return self.__codigo
 
     @codigo.setter
-    def codigo(self, valor):
+    def codigo(self, valor: int) -> None:
         if not isinstance(valor, int) or isinstance(valor, bool) or valor <= 0:
             raise ValueError("Código deve ser um número inteiro positivo!")
         self.__codigo = valor
 
     @property
-    def interesse(self):
+    def interesse(self) -> bool:
         return self.__interesse
 
     @interesse.setter
-    def interesse(self, valor):
+    def interesse(self, valor: bool) -> None:
         if not isinstance(valor, bool):
             raise ValueError("Campo obrigatorio vazio ou incorreto!")
         else:
             self.__interesse = valor
 
     @property
-    def curso(self):
-        return self.__curso
-
-    @curso.setter
-    def curso(self, valor):
-        if valor.strip() == "":
-            raise ValueError("Campo obrigatorio vazio!")
-        else:
-            self.__curso = valor
-
-    @property
-    def desconto(self):
+    def desconto(self) -> float:
         return self.__desconto
 
     @desconto.setter
-    def desconto(self, valor):
-        if (valor > 100 or valor < 0):
-            raise ValueError("Campo obrigatorio vazio ou incorreto!")
+    def desconto(self, valor: float) -> None:
+        if not 0 <= valor <= 100:
+            raise ValueError("O desconto deve ser um valor entre 0 e 100!")
         else:
             self.__desconto = valor
 
-    def cadastrar(self):
+    def cadastrar(self) -> None:
         super().cadastrar()
 
         while True:
@@ -211,67 +202,31 @@ class Aluno(Pessoa):
                 break
             print("Digite S ou N!")
 
-        if self.interesse:
-            if len(lista_cursos) == 0:
-                print("Não há cursos cadastrados!")
-                self.interesse = False
-            else:
-                print("\nCursos disponíveis:")
-                for i, curso in enumerate(lista_cursos, start=1):
-                    print(f"{i} - {curso.titulo} (R$ {curso.valor:.2f})")
-            while True:
-                try:
-                    opcaoCurso = input("\nNúmero do curso: ").strip()
-
-                    if opcaoCurso == "":
-                        print("Campo obrigatório vazio!")
-                        continue
-
-                    if not opcaoCurso.isdigit():
-                        print("Digite apenas o número do curso!")
-                        continue
-
-                    curso = int(opcaoCurso)
-
-                    if curso < 1 or curso > len(lista_cursos):
-                        print("Curso inválido!")
-                        continue
-
-                    self.curso = lista_cursos[curso - 1].titulo
-                    break
-
-                except ValueError as erro:
-                    print(erro)
-
         while True:
             texto = input("\nDesconto [0 se não tiver]: ").strip().replace(",", ".")
             try:
-                self.desconto = float(texto)
+                valor = float(texto)
+            except ValueError:
+                print("Digite um número válido!")
+                continue 
+
+            try:
+                self.desconto = valor
                 break
             except ValueError as erro:
-                if "could not convert" in str(erro):
-                    print("Digite um número válido!")
-                else:
-                    print(erro)  
-                
-    def exibir(self):
+                print(erro)
+                continue
+    def exibir(self) -> None:
         super().exibir()
         print(f"Código: {self.codigo}")
         if self.interesse:
             print("Possui interesse em cursos: Sim")
-            print(f"Curso: {self.curso}")
         print(f"Desconto: {self.desconto}%")
 
         
 if __name__ == "__main__":
     lista_alunos = []
-    lista_cursos = [
-        Curso("Análise e Desenvolvimento de Sistemas", "Curso superior de tecnologia", 650.00, "Sala 101"),
-        Curso("Engenharia de Software", "Bacharelado em software", 800.00, "Sala 102"),
-        Curso("Redes de Computadores", "Infraestrutura e redes", 600.00, "Sala 201"),
-        Curso("Segurança da Informação", "Proteção de sistemas e dados", 700.00, "Sala 202"),
-    ]
-
+    
     while True:
         print("\n1-Cadastrar aluno\n2-Sair")
         opcao = input("Opção: ").strip()
