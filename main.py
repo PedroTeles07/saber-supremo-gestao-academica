@@ -81,7 +81,7 @@ class Pessoa(ABC):
             raise ValueError(f"Usuario deve ter pelo menos {idade_minima} anos!")
         
     @abstractmethod
-    def cadastrar(self) -> None:
+    def Cadastrar(self) -> None:
         while True:
             try:
                 self.nome = input("\nNome: ").strip()
@@ -135,7 +135,7 @@ class Pessoa(ABC):
         
 
     @abstractmethod
-    def exibir(self) -> None:
+    def Exibir(self) -> None:
         print(f"\nNome: {self.nome}")
         print(f"RG: {self.rg}")
         print(f"CPF: {self.cpf}")
@@ -271,8 +271,8 @@ class Aluno(Pessoa):
         else:
             self.__desconto = valor
 
-    def cadastrar(self) -> None:
-        super().cadastrar()
+    def cadastrarAluno(self) -> None:
+        super().Cadastrar()
 
         while True:
             texto = input("\nCódigo: ").strip()
@@ -311,12 +311,18 @@ class Aluno(Pessoa):
             except ValueError as erro:
                 print(erro)
                 continue
-    def exibir(self) -> None:
-        super().exibir()
+    def exibirAluno(self) -> None:
+        super().Exibir()
         print(f"Código: {self.codigo}")
         if self.interesse:
             print("Possui interesse em cursos: Sim")
         print(f"Desconto: {self.desconto}%")
+
+    def Cadastrar(self) -> None:
+        self.cadastrarAluno()
+
+    def Exibir(self) -> None:
+        self.exibirAluno()
 
 class Funcionario(Pessoa):
     SALARIOS_TECNICO = {1: 1520.25, 2: 2362.67, 3: 2988.92, 4: 3572.77, 5: 4878.67}
@@ -406,8 +412,8 @@ class Funcionario(Pessoa):
         print(f"Salário base: R$ {self.calcularSalarioBase():.2f}")
         self.gerarSalario().exibirSalario()
 
-    def cadastrar(self) -> None:
-        super().cadastrar()  
+    def cadastrarFuncionario(self) -> None:
+        super().Cadastrar()
         while True:
             texto = input("\nMatrícula: ").strip()
 
@@ -441,13 +447,19 @@ class Funcionario(Pessoa):
 
         self._cadastrar_nivel()
 
-    def exibir(self) -> None:
-        super().exibir()
+    def exibirFuncionario(self) -> None:
+        super().Exibir()
         print(f"Matrícula: {self.matricula}")
         print(f"Setor: {self.setor}")
         print(f"Cargo: {self.cargo}")
         self._exibir_nivel()
         self.exibirSalario()
+
+    def Cadastrar(self) -> None:
+        self.cadastrarFuncionario()
+
+    def Exibir(self) -> None:
+        self.exibirFuncionario()
 
 class Professor(Funcionario):
     SALARIOS_PROFESSOR = {"I": 4530.00, "II": 5325.50, "III": 8568.43}
@@ -505,8 +517,8 @@ class Professor(Funcionario):
             raise ValueError("Nível do professor não informado!")
         return Professor.SALARIOS_PROFESSOR[self.nivelProfessor]
 
-    def cadastrar(self) -> None:
-        super().cadastrar()  
+    def cadastrarProfessor(self) -> None:
+        super().Cadastrar()
 
         while True:
             try:
@@ -522,10 +534,16 @@ class Professor(Funcionario):
             except ValueError as erro:
                 print(erro)
 
-    def exibir(self) -> None:
-        super().exibir()
+    def exibirProfessor(self) -> None:
+        super().Exibir()
         print(f"Formação: {self.formacao}")
         print(f"Disciplina: {self.disciplina}")
+
+    def Cadastrar(self) -> None:
+        self.cadastrarProfessor()
+
+    def Exibir(self) -> None:
+        self.exibirProfessor()
 
 class Coordenador(Professor):
     BONIFICACAO = 0.15
@@ -558,8 +576,8 @@ class Coordenador(Professor):
     def calcularSalarioBruto(self) -> float:
         return round(self.calcularSalarioBase() + self.calcularPlusSalario(), 2)
 
-    def cadastrar(self) -> None:
-        super().cadastrar()  
+    def cadastrarCoordenadorProf(self) -> None:
+        super().Cadastrar()
         while True:
             try:
                 self.area = input("\nÁrea de coordenação: ").strip()
@@ -569,10 +587,16 @@ class Coordenador(Professor):
 
         self.calcularPlusSalario()
 
-    def exibir(self) -> None:
-        super().exibir()
+    def exibirCoordenadorProf(self) -> None:
+        super().Exibir()
         print(f"Área de coordenação: {self.area}")
         print(f"Bonificação (15%): R$ {self.plusSalario:.2f}")
+
+    def Cadastrar(self) -> None:
+        self.cadastrarCoordenadorProf()
+
+    def Exibir(self) -> None:
+        self.exibirCoordenadorProf()
 
 class CoordenadorAdm(Funcionario):
     BONIFICACAO = 0.135
@@ -606,8 +630,8 @@ class CoordenadorAdm(Funcionario):
     def calcularSalarioBruto(self) -> float:
         return round(self.calcularSalarioBase() + self.calcularPlusSalario(), 2)
 
-    def cadastrar(self) -> None:
-        super().cadastrar()  
+    def cadastrarCoordenadorAdm(self) -> None:
+        super().Cadastrar()
 
         while True:
             try:
@@ -618,10 +642,16 @@ class CoordenadorAdm(Funcionario):
 
         self.calcularPlusSalario()
 
-    def exibir(self) -> None:
-        super().exibir()
+    def exibirCoordenadorAdm(self) -> None:
+        super().Exibir()
         print(f"Área de coordenação: {self.area}")
         print(f"Bonificação (13,5%): R$ {self.plusSalario:.2f}")
+
+    def Cadastrar(self) -> None:
+        self.cadastrarCoordenadorAdm()
+
+    def Exibir(self) -> None:
+        self.exibirCoordenadorAdm()
 
 class Curso:
     VALOR_PADRAO = 865.23
@@ -1039,12 +1069,12 @@ class Menu:
             return
 
         for pessoa in lista:
-            pessoa.exibir()
+            pessoa.Exibir()
             print("-" * 40)
 
     def _cadastrar_aluno(self) -> None:
         aluno = Aluno()
-        aluno.cadastrar()
+        aluno.Cadastrar()
 
         for a in self.__alunos:
             if a.codigo == aluno.codigo:
@@ -1055,7 +1085,7 @@ class Menu:
         print("\nAluno cadastrado com sucesso!")
 
     def _cadastrar_funcionario(self, funcionario: Funcionario, lista: list) -> None:
-        funcionario.cadastrar()
+        funcionario.Cadastrar()
 
         if self._matricula_existe(funcionario.matricula):
             print("\nJá existe um funcionário com essa matrícula! Cadastro cancelado.")
