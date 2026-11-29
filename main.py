@@ -313,8 +313,7 @@ class Aluno(Pessoa):
     def exibirAluno(self) -> None:
         super().Exibir()
         print(f"Código: {self.codigo}")
-        if self.interesse:
-            print("Possui interesse em cursos: Sim")
+        print(f"Possui interesse em cursos: {'Sim' if self.interesse else 'Não'}")
         print(f"Desconto: {self.desconto}%")
 
     def Cadastrar(self) -> None:
