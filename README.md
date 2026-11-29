@@ -3,8 +3,8 @@ Sistema de gestão acadêmica desenvolvido em Python utilizando Programação Or
 
 ## Integrantes
 
-- Andre Luiz Alves Santos
-- Carlos Heitor Melo Alburquerque
-- Lucas Matheus dos Santos Reis
-- Pedro Teles Oliveira Neto
-- Victor Souza Gois
+- Andre Luiz Alves Santos (@Kironan01)
+- Carlos Heitor Melo Alburquerque (@HeitorSpectre)
+- Lucas Matheus dos Santos Reis (@lmatheus372)
+- Pedro Teles Oliveira Neto (@PedroTeles07)
+- Victor Souza Gois (@victorgois-dev)
