@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from datetime import date
 
 class Pessoa(ABC):
-    def __init__(self, nome = "", rg = "", cpf = "", nascimento = None, sexo = ""):
+    def __init__(self, nome = "", rg = "", cpf = "", nascimento = None, sexo = "") -> None:
         self.__nome = nome
         self.__rg = rg
         self.__cpf = cpf
@@ -142,7 +142,7 @@ class Pessoa(ABC):
     
     
 class Aluno(Pessoa):
-    def __init__(self, nome = "", rg = "", cpf = "", nascimento = None, sexo = "", codigo = None, interesse = False, desconto = 0.0):
+    def __init__(self, nome = "", rg = "", cpf = "", nascimento = None, sexo = "", codigo = None, interesse = False, desconto = 0.0) -> None:
         super().__init__(nome, rg, cpf, nascimento, sexo)
         self.__codigo = codigo
         self.__interesse = interesse
